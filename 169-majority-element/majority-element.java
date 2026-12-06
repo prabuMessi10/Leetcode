@@ -1,16 +1,21 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        // Boyer moore voting algorithm
-        int m = 0;
-        int a =0;
-        for(int i=0;i<nums.length;i++){
-            if(a==0)
-                m = nums[i];
-            if(m==nums[i])
-                a++;
+        int ele=0;
+        int count=0;
+        for(int a:nums)
+        {
+            if(count==0)
+                ele = a;
+            if(ele==a)
+            count++;
             else
-                a--;
+            {
+
+                count--;
+
+            }
+
         }
-        return m;
+        return ele;
     }
 }
